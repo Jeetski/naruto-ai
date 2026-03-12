@@ -25,7 +25,7 @@ Activate the virtual environment from the root `naruto-ai` directory:
 
 Install dependencies:
 ```powershell
-pip install opencv-python mediapipe numpy torch torchvision tqdm requests
+.\install_dependencies.ps1
 ```
 
 ### 2. Workflow Order
@@ -46,3 +46,32 @@ pip install opencv-python mediapipe numpy torch torchvision tqdm requests
     ```powershell
     python src\jutsu\scrape_jutsu.py
     ```
+
+## Safe Laptop Workflow
+
+This project is lightweight for scraping and inference, but training can still hit a laptop hard if you run it carelessly.
+
+Recommended workflow:
+
+1. Capture a small dataset first.
+2. Run training in short sessions.
+3. Let one epoch finish, then check GPU, RAM, and thermals.
+4. Stop with `Ctrl+C` if needed and resume later.
+
+Training behavior:
+
+* `src\training\train_seal_model.py` uses `BATCH_SIZE = 4` by default.
+* A checkpoint is saved after every epoch.
+* Re-running the script resumes automatically from `models/checkpoints/latest_checkpoint.pt`.
+
+Useful commands:
+
+```powershell
+python src\training\train_seal_model.py
+```
+
+```powershell
+nvidia-smi
+```
+
+If the laptop starts swapping memory or getting too hot, stop training and continue later. The latest checkpoint will remain available.
