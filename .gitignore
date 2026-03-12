@@ -1,0 +1,17 @@
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+data/raw/
+data/processed/
+data/jutsu_db/raw/
+data/jutsu_db/processed/
+models/checkpoints/
+
+.DS_Store
+Thumbs.db
